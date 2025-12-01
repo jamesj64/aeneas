@@ -14,6 +14,10 @@ package «aeneas» {}
   --precompileModules := true
 }
 
+lean_lib «rust_demo» where
+  srcDir := "."
+  roots := #[`rust_demo.Funs, `rust_demo.Types]
+
 /-- Generate the `.ml` file listing the definitions supported by the standard library. -/
 lean_exe extract where
   root := `AeneasExtract
