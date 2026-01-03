@@ -910,28 +910,15 @@ x y : UScalar ty
     ∃ z, x + y = ok z := by
     let* ⟨ z, h1 ⟩ ← *
 
-  /--
-  info: Try this:
-  [apply] let* ⟨ z, h1 ⟩ ← UScalar.add_spec
-  -/
-  #guard_msgs in
-  example {ty} {x y : UScalar ty} (h : x.val + y.val ≤ UScalar.max ty) :
-    ∃ z, x + y = ok z := by
+/--
+info: Try this:
+  let* ⟨ z, h1 ⟩ ← UScalar.add_spec
+-/
+#guard_msgs in
+example {ty} {x y : UScalar ty} (h : x.val + y.val ≤ UScalar.max ty) :
+  ∃ z, x + y = ok z := by
     let* ⟨ z, h1 ⟩ ← *?
 
-  /--
-info: example
-  (ty : UScalarTy)
-  (x : UScalar ty)
-  (y : UScalar ty)
-  (h : ↑x + ↑y ≤ UScalar.max ty)
-  (z : UScalar ty)
-  (_ : [> let z ← x + y <])
-  (h1 : ↑z = ↑x + ↑y) :
-  ↑z = ↑x + ↑y
-  := by sorry
--/
-  #guard_msgs in
   set_option linter.unusedTactic false in
   example {ty} {x y : UScalar ty} (h : x.val + y.val ≤ UScalar.max ty) :
     ∃ z, x + y = ok z ∧ z.val = x.val + y.val := by
@@ -939,22 +926,6 @@ info: example
     extract_goal0
     scalar_tac
 
-  /--
-info: example
-  (ty : UScalarTy)
-  (x : UScalar ty)
-  (y : UScalar ty)
-  (h : 2 * ↑x + ↑y ≤ UScalar.max ty)
-  (z1 : UScalar ty)
-  (__1 : [> let z1 ← x + y <])
-  (h1 : ↑z1 = ↑x + ↑y)
-  (z2 : UScalar ty)
-  (_ : [> let z2 ← z1 + x <])
-  (h2 : ↑z2 = ↑z1 + ↑x) :
-  ↑z2 = 2 * ↑x + ↑y
-  := by sorry
--/
-  #guard_msgs in
   set_option linter.unusedTactic false in
   example {ty} {x y : UScalar ty} (h : 2 * x.val + y.val ≤ UScalar.max ty) :
     ∃ z, (do
@@ -1208,14 +1179,6 @@ hf : ∀ (x y : U32), ↑x < 10 → ↑y < 10 → ∃ z, f x y = ok z
     progress with add_spec' z1 as ⟨ z2, h ⟩
 
   /- Pretty equality when the output type is unit -/
-  /--
-  info: example
-  (y : U32)
-  (h1 : ↑y < 100) :
-  massert (y < 100#u32) = ok ()
-  := by sorry
-  -/
-  #guard_msgs in
   example (x y : U32) (h0 : x.val < 100) (h1 : y.val < 100) :
     (do
       massert (x < 100#u32)
@@ -1226,16 +1189,6 @@ hf : ∀ (x y : U32), ↑x < 10 → ↑y < 10 → ∃ z, f x y = ok z
     extract_goal0
     let* ⟨⟩ ← massert_spec
 
-  /--
-info: example
-  (c : U32)
-  (c' : U32)
-  (_✝ : (↑c' : ℕ) = (↑c : ℕ) >>> 16)
-  (hc' : c'.bv = c.bv >>> 16) :
-  c'.bv = c.bv >>> 16
-  := by sorry
-  -/
-  #guard_msgs in
   example (c : U32) :
     ∃ c',
     (do

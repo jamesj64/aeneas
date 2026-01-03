@@ -3,7 +3,7 @@ open Lake DSL
 
 -- Important: mathlib imports std4 and quote4: we mustn't add a `require std4` line
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "v4.25.2"
+  "https://github.com/leanprover-community/mathlib4.git" @ "v4.24.0"
 
 package «aeneas» {}
 
@@ -14,9 +14,7 @@ package «aeneas» {}
   --precompileModules := true
 }
 
-lean_lib «rust_demo» where
-  srcDir := "."
-  roots := #[`rust_demo.Funs, `rust_demo.Types]
+@[default_target] lean_lib «rust_demo» {}
 
 /-- Generate the `.ml` file listing the definitions supported by the standard library. -/
 lean_exe extract where

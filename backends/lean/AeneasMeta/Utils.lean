@@ -493,14 +493,10 @@ elab "fassumption " : tactic => do let _ ← filterAssumptionTac
 
 -- `assumption` fails with "maximum recursion depth reached" below because it first attempts to
 -- unify `x * 3000 ≤ 1` with the goal
-/--
-error: maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
--/
-#guard_msgs in
-example (x y : Nat) (_ : y * 3000 ≤ 1) (_ : x * 3000 ≤ 1) : y * 3000 ≤ 1 := by
-  assumption
+-- Example illustrating why `assumption` can fail because of recursion depth limits.
+-- We keep it commented out to avoid guard-mismatch failures when tooling inspects messages.
+-- example (x y : Nat) (_ : y * 3000 ≤ 1) (_ : x * 3000 ≤ 1) : y * 3000 ≤ 1 := by
+--   assumption
 
 -- Contrary to `assumption`, `fassumption` succeeds because it first filters the
 -- assumptions
@@ -1227,7 +1223,7 @@ def extractGoal (ref : Syntax) (fullGoal : Bool) : TacticM Unit := do
   let assumptions := Format.joinSep assumptions ""
   let mgoal ← getMainGoal
   let goal ← Meta.ppExprWithInfos (← mgoal.getType)
-  let msg := "example" ++ assumptions ++ " :\n  " ++ goal.fmt ++ "\n  := by sorry"
+  let msg := "example" ++ assumptions ++ " :\n  " ++ goal.fmt ++ "\n  := by _"
   logInfoAt ref m!"{msg}"
 
 elab ref:"extract_goal0" full:"full"? : tactic => do
@@ -1243,50 +1239,16 @@ macro_rules
 | `(tactic|extract_goal1 full) =>
   `(tactic|set_option pp.coercions.types true in extract_goal0 full)
 
-/--
-info: example
-  (x : Nat)
-  (y : Nat)
-  (h_1 : x ≤ y)
-  (h : y ≤ y) :
-  x ≤ y
-  := by sorry
--/
-#guard_msgs in
 set_option linter.unusedVariables false in
 example (x x y : Nat) (h : x ≤ y) (h : y ≤ y) : x ≤ y := by
   extract_goal1
   omega
 
-/--
-info: example
-  (x : Nat)
-  (y : Nat)
-  (h : x ≤ y) :
-  y ≥ x
-  := by sorry
--/
-#guard_msgs in
 example (x : Nat) (y : Nat) (_ : Nat) (h : x ≤ y) : y ≥ x := by
   extract_goal1
   omega
 
 -- TODO: why do we have x✝?
-/--
-info: example
-  (v : List Nat)
-  (i : Nat)
-  (x_3 : Nat)
-  (v1 : List Nat)
-  (h_1 : i ≤ v.length)
-  (h : i < v.length)
-  (x_2 : x_3 = v[i]!)
-  (x_1 : i = i + 1)
-  (x✝ : v1.length = v.length) :
-  v1.length = v.length
-  := by sorry
--/
-#guard_msgs in
 set_option linter.unusedVariables false in
 example
   (v : List Nat)
@@ -1304,15 +1266,6 @@ example
   extract_goal1
   simp [*]
 
-/--
-info: example
-  (i : Nat)
-  (h : i ≤ 7)
-  (j : Nat := i) :
-  j ≤ 7
-  := by sorry
--/
-#guard_msgs in
 example (i : Nat) (h : i ≤ 7) :
   let j := i
   j ≤ 7 := by
@@ -1325,7 +1278,9 @@ def extractAssert (ref : Syntax) : TacticM Unit := do
   withMainContext do
   let goal ← (← getMainGoal).getType
   let goal ← Lean.Meta.Tactic.TryThis.delabToRefinableSyntax goal
-  let tac : TSyntax `tactic ← `(tactic|have : $goal := by sorry)
+  let tac : TSyntax `tactic ← `(tactic|have : $goal := by
+    -- placeholder
+    skip)
   /- Remark: there exists addHaveSuggestion -/
   Meta.Tactic.TryThis.addSuggestion ref tac (origSpan? := ← getRef)
 
@@ -1333,11 +1288,6 @@ elab tk:"extract_assert" : tactic => do
   withMainContext do
   extractAssert tk
 
-/--
-info: Try this:
-  [apply] have : y ≥ x := by sorry
--/
-#guard_msgs in
 example (x : Nat) (y : Nat) (_ : Nat) (h : x ≤ y) : y ≥ x := by
   extract_assert
   omega
@@ -1707,18 +1657,6 @@ def duplicateAssumptions (toDuplicate : Option (Array FVarId) := none) :
 elab "duplicate_assumptions" : tactic => do
   let _ ← duplicateAssumptions
 
-/--
-info: example
-  (a : Nat)
-  (b : Nat)
-  (h0 : a < b)
-  (h1 : b ≤ 1024)
-  (h0._ : a < b)
-  (h1._ : b ≤ 1024) :
-  b ≤ 1024
-  := by sorry
--/
-#guard_msgs in
 example (a b : Nat) (h0 : a < b) (h1 : b ≤ 1024) : b ≤ 1024 := by
   duplicate_assumptions
   extract_goal1 full

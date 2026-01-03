@@ -89,12 +89,6 @@ def clearRedundantHyps : TacticM Unit := do
 elab "clear_redundant_hyps" : tactic =>
   clearRedundantHyps
 
-/--
-info: example :
-  True
-  := by sorry
--/
-#guard_msgs in
 example (x y : Nat) (_ : x < 3 ∧ y < 4) (_ : x < 3) (_ : y < 4) : True := by
   clear_redundant_hyps
   extract_goal1

@@ -1,7 +1,7 @@
 import Aeneas.ScalarTac.ScalarTac
 import Mathlib.Algebra.Algebra.ZMod
 import Mathlib.RingTheory.Int.Basic
-import Init.Data.BitVec.Lemmas
+import Mathlib.Data.BitVec
 
 namespace Aeneas.Arith
 

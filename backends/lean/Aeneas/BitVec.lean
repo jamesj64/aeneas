@@ -1,5 +1,4 @@
-import Init.Data.List.OfFn
-import Init.Data.BitVec.Lemmas
+import Mathlib.Data.List.OfFn
 import Mathlib.Data.Nat.Basic
 import Mathlib.Data.Fin.Basic
 import Mathlib.Data.Nat.Cast.Basic

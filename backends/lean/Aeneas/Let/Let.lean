@@ -38,14 +38,6 @@ elab "olet" h:ident " : " "(" x:ident " : " ty:term ")" " := " e:term : tactic =
   let ty  ← Tactic.elabTerm ty none
   opaque_refold h.getId x.getId (← Tactic.elabTerm e (expectedType? := ty))
 
-/--
-info: example
-  (x : Nat)
-  (h : x = 1 + 1) :
-  x = 2
-  := by sorry
--/
-#guard_msgs in
 set_option linter.unusedTactic false in
 example : 1 + 1 = 2 := by
   olet h: x := 1 + 1

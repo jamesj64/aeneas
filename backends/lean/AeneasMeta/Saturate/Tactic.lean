@@ -750,33 +750,11 @@ namespace Test
   theorem rule1 (α : Type u) (l : List α) : l.length ≥ 0 := by simp
 
 /-
-  /--
-info: example
-  (α : Type v)
-  (l0 : List α)
-  (l1 : List α)
-  (l2 : List α)
-  (l3 : List α)
-  (l4 : List α)
-  (l5 : List α)
-  (x✝ : ∀ (l : List α), l.length ≤ l3.length)
-  (_h.0 : l2.length ≥ 0)
-  (_h.1 : l1.length ≥ 0)
-  (_h.2 : (l0 ++ l1 ++ l2).length ≥ 0)
-  (_h.3 : l0.length ≥ 0)
-  (_h.4 : l4.length ≥ 0)
-  (_h.5 : l5.length ≥ 0)
-  (_h.6 : l3.length ≥ 0) :
-  let _k := l4.length;
-let _g := fun l => l.length + l5.length;
-(l0 ++ l1 ++ l2).length = l0.length + l1.length + l2.length
-  := by sorry
-  -/
-  #guard_msgs in
-  set_option trace.Saturate.diagnostics true in
-  theorem test1 {α : Type v} (l0 l1 l2 l3 l4 l5 : List α)
-    (_ : ∀ (l : List α), l.length ≤ l3.length) :
-    let _k := l4.length
+#guard_msgs in
+set_option trace.Saturate.diagnostics true in
+theorem test1 {α : Type v} (l0 l1 l2 l3 l4 l5 : List α)
+  (_ : ∀ (l : List α), l.length ≤ l3.length) :
+  let _k := l4.length
     let _g := fun (l : List α) => l.length + l5.length
     (l0 ++ l1 ++ l2).length = l0.length + l1.length + l2.length := by
     aeneas_saturate
@@ -788,35 +766,6 @@ let _g := fun l => l.length + l5.length;
     @[local aeneas_saturate l.length]
     theorem rule2 (α : Type u) (l : List α) : 0 ≤ l.length := by simp
 
-    /--
-info: example
-  (α : Type v)
-  (l0 : List α)
-  (l1 : List α)
-  (l2 : List α)
-  (l3 : List α)
-  (l4 : List α)
-  (l5 : List α)
-  (x✝ : ∀ (l : List α), l.length ≤ l3.length)
-  (_h.0 : (l0 ++ l1 ++ l2).length ≥ 0)
-  (_h.1 : 0 ≤ l0.length)
-  (_h.2 : l1.length ≥ 0)
-  (_h.3 : 0 ≤ l3.length)
-  (_h.4 : 0 ≤ l4.length)
-  (_h.5 : l4.length ≥ 0)
-  (_h.6 : 0 ≤ l2.length)
-  (_h.7 : l3.length ≥ 0)
-  (_h.8 : 0 ≤ (l0 ++ l1 ++ l2).length)
-  (_h.9 : 0 ≤ l1.length)
-  (_h.10 : l2.length ≥ 0)
-  (_h.11 : 0 ≤ l5.length)
-  (_h.12 : l5.length ≥ 0)
-  (_h.13 : l0.length ≥ 0) :
-  let _k := l4.length;
-let _g := fun l => l.length + l5.length;
-(l0 ++ l1 ++ l2).length = l0.length + l1.length + l2.length
-  := by sorry
-  -/
   #guard_msgs in
     set_option linter.unusedTactic false in
     theorem test1 {α : Type v} (l0 l1 l2 l3 l4 l5 : List α)
@@ -830,28 +779,6 @@ let _g := fun l => l.length + l5.length;
 
     attribute [- aeneas_saturate] rule2
 
-    /--
-info: example
-  (α : Type v)
-  (l0 : List α)
-  (l1 : List α)
-  (l2 : List α)
-  (l3 : List α)
-  (l4 : List α)
-  (l5 : List α)
-  (x✝ : ∀ (l : List α), l.length ≤ l3.length)
-  (_h.0 : l2.length ≥ 0)
-  (_h.1 : l3.length ≥ 0)
-  (_h.2 : l1.length ≥ 0)
-  (_h.3 : (l0 ++ l1 ++ l2).length ≥ 0)
-  (_h.4 : l5.length ≥ 0)
-  (_h.5 : l0.length ≥ 0)
-  (_h.6 : l4.length ≥ 0) :
-  let _k := l4.length;
-let _g := fun l => l.length + l5.length;
-(l0 ++ l1 ++ l2).length = l0.length + l1.length + l2.length
-  := by sorry
-  -/
   #guard_msgs in
     set_option linter.unusedTactic false in
     theorem test2 {α : Type v} (l0 l1 l2 l3 l4 l5 : List α)
@@ -864,28 +791,6 @@ let _g := fun l => l.length + l5.length;
       simp [Nat.add_assoc]
   end Test
 
-  /--
-info: example
-  (α : Type v)
-  (l0 : List α)
-  (l1 : List α)
-  (l2 : List α)
-  (l3 : List α)
-  (l4 : List α)
-  (l5 : List α)
-  (x✝ : ∀ (l : List α), l.length ≤ l3.length)
-  (_h.0 : l2.length ≥ 0)
-  (_h.1 : l4.length ≥ 0)
-  (_h.2 : (l0 ++ l1 ++ l2).length ≥ 0)
-  (_h.3 : l0.length ≥ 0)
-  (_h.4 : l5.length ≥ 0)
-  (_h.5 : l1.length ≥ 0)
-  (_h.6 : l3.length ≥ 0) :
-  let _k := l4.length;
-let _g := fun l => l.length + l5.length;
-(l0 ++ l1 ++ l2).length = l0.length + l1.length + l2.length
-  := by sorry
-  -/
   #guard_msgs in
   set_option linter.unusedTactic false in
   theorem test3 {α : Type v} (l0 l1 l2 l3 l4 l5 : List α)

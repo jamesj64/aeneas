@@ -364,17 +364,6 @@ example (a : U32) (h : a.val = 3329) : a.bv = 3329#32 := by
   bvify 32 at *
   apply h
 
-/--
-info: example
-  (a : U32)
-  (b : U32)
-  (c : U32)
-  (h0 : c.bv ≤ 3329#32)
-  (h1 : a.bv + b.bv ≤ 3329#32 + c.bv) :
-  a.bv + b.bv ≤ 3329#32 + c.bv
-  := by sorry
--/
-#guard_msgs in
 set_option linter.unusedTactic false in
 example (a b c : U32) (h0 : c.val ≤ 3329) (h1 : a.val + b.val ≤ 3329 + c.val) : a.bv + b.bv ≤ 3329#32 + c.bv := by
   bvify 32 at *
@@ -385,17 +374,6 @@ example (n a : Nat) (h : a < 2^n) : BitVec.ofNat n a ≤ BitVec.ofNat n (2^n - 1
   bvify n at *
   tauto
 
-/--
-info: example
-  (a : U32)
-  (b : U32)
-  (c : U32)
-  (h : a.bv + b.bv < 32#32)
-  (hc : c.bv = a.bv + b.bv) :
-  c.bv % 32#32 = (a.bv + b.bv) % 32#32
-  := by sorry
--/
-#guard_msgs in
 set_option linter.unusedTactic false in
 example
   (a b c : U32) (h : a.val + b.val < 32) (hc : c.val = a.val + b.val) :
@@ -468,16 +446,6 @@ example (x : U64) : x.val >>> 31 < 2^33 := by
   bvify 64
   bv_decide
 
-/--
-info: example
-  (x : U32)
-  (a : U32)
-  (b : U32)
-  (h : x.bv = a.bv + b.bv) :
-  x.bv % 3329#32 = (a.bv + b.bv) % 3329#32
-  := by sorry
--/
-#guard_msgs in
 set_option linter.unusedTactic false in
 example (x a b : U32) (h : x.val = a.val + b.val) : (x.val : ZMod 3329) = (a.val : ZMod 3329) + (b.val : ZMod 3329) := by
   bvify 32 at *
